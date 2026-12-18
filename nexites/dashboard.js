@@ -7,7 +7,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 // Check login
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) {
-  window.location.href = './index.html';
+  window.location.href = './indexn.html';
 }
 
 // Profile
