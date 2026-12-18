@@ -1,0 +1,76 @@
+:root{--wine:#2a0314;--mag:#c2185b;--hot:#ff2d78;--gold:#d9a441;--blush:#fde8f0;--ink:#26101a;--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'DM Sans',Arial,sans-serif}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.login-wrap {
+  max-width: 400px;
+  margin: 15vh auto;
+  background: var(--card);
+  padding: 2rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+.login-wrap input, .login-wrap button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+.login-wrap button {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: var(--card);
+  border-bottom: 1px solid #e5e7eb;
+}
+.topbar button {
+  background: #e5e7eb;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+
+.dash { padding: 1rem; max-width: 700px; margin: 0 auto; }
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.card, .panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.card h3 { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.card p { font-size: 1.6rem; font-weight: 700; margin: 0.3rem 0 0; }
+
+.panel { margin-bottom: 1rem; }
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #eef0f4;
+}
+.item button {
+  margin-top: 0.4rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 10px;
+}

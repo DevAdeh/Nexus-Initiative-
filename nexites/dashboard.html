@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexites Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span>The Nexus Initiative</span>
+    <button id="logout">Log out</button>
+  </header>
+
+  <main class="dash">
+    <section class="welcome">
+      <h1>Welcome back, <span id="user-name">Nexite</span></h1>
+      <p id="summary">Loading...</p>
+    </section>
+
+    <section class="cards">
+      <div class="card"><h3>Programs</h3><p id="c-programs">0</p></div>
+      <div class="card"><h3>Upcoming sessions</h3><p id="c-sessions">0</p></div>
+      <div class="card"><h3>Pending assignments</h3><p id="c-assignments">0</p></div>
+      <div class="card"><h3>Pending quizzes</h3><p id="c-quizzes">0</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>My programs</h2>
+      <div id="programs-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Upcoming sessions</h2>
+      <div id="sessions-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Pending assignments</h2>
+      <div id="assignments-list"></div>
+    </section>
+        <section class="panel">
+      <h2>Opportunity Vault</h2>
+      <div id="resources-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>
