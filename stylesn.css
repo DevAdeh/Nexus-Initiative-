@@ -1,4 +1,6 @@
-:root{--wine:#2a0314;--mag:#c2185b;--hot:#ff2d78;--gold:#d9a441;--blush:#fde8f0;--ink:#26101a;--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'DM Sans',Arial,sans-serif}
+:root
+{--wine:#2a0314;--mag:#c2185b;--hot:#ff2d78;--gold:#d9a441;--blush:#fde8f0;--ink:#26101a;--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'DM Sans',Arial,sans-serif}
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
