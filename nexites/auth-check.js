@@ -7,5 +7,5 @@ const supabase = createClient(
 
 const { data: { session } } = await supabase.auth.getSession();
 if (!session) {
-  window.location.href = './indexn.html';
+  window.location.replace('./indexn.html');
 }
