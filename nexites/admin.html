@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Nexites Portal</title>
+  <link rel="stylesheet" href="./stylesn.css">
+  <script type="module" src="./auth-check.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span>Nexites Admin</span>
+    <a href="./dashboard.html" class="btn btn-ghost" style="padding:6px 12px;font-size:0.85rem;">Back to dashboard</a>
+  </header>
+
+  <main class="dash">
+    <h1>Add to portal</h1>
+    <p id="adminStatus" class="muted"></p>
+
+    <section class="panel">
+      <h2>Add program</h2>
+      <form id="programForm">
+        <input id="progName" placeholder="Program name" required>
+        <input id="progStart" type="date">
+        <input id="progEnd" type="date">
+        <button class="btn" type="submit">Add program</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add session</h2>
+      <form id="sessionForm">
+        <input id="sessTitle" placeholder="Session title" required>
+        <input id="sessStart" type="datetime-local" required>
+        <input id="sessEnd" type="datetime-local">
+        <input id="sessInstructor" placeholder="Instructor">
+        <input id="sessMeet" placeholder="Meet code (e.g. abc-defg-hij)">
+        <button class="btn" type="submit">Add session</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add assignment</h2>
+      <form id="assignmentForm">
+        <input id="assignTitle" placeholder="Assignment title" required>
+        <input id="assignDue" type="date">
+        <button class="btn" type="submit">Add assignment</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add Opportunity Vault item</h2>
+      <form id="resourceForm">
+        <input id="resTitle" placeholder="Opportunity title" required>
+        <input id="resDeadline" placeholder="Deadline (e.g. Dec 20)">
+        <input id="resLink" placeholder="Link" required>
+        <button class="btn" type="submit">Add opportunity</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const supabase = createClient(
+      'https://fxytizedwfafuwrkgqgh.supabase.co',
+      'PASTE_NEXUS_PUBLISHABLE_KEY_HERE'
+    );
+
+    // Check admin
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) window.location.href = './indexn.html';
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'admin') {
+      document.getElementById('adminStatus').textContent = 'You are not an admin.';
+      document.querySelectorAll('form').forEach(f => f.style.display = 'none');
+    }
+
+    const programId = async () => {
+      const { data } = await supabase.from('programs').select('id').limit(1).single();
+      return data?.id;
+    };
+
+    document.getElementById('programForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.from('programs').insert({
+        name: document.getElementById('progName').value,
+        start_date: document.getElementById('progStart').value || null,
+        end_date: document.getElementById('progEnd').value || null,
+        status: 'Active'
+      });
+      alert(error ? error.message : 'Program added');
+    });
+
+    document.getElementById('sessionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pid = await programId();
+      const { error } = await supabase.from('sessions').insert({
+        program_id: pid,
+        title: document.getElementById('sessTitle').value,
+        starts_at: document.getElementById('sessStart').value,
+        ends_at: document.getElementById('sessEnd').value || null,
+        instructor: document.getElementById('sessInstructor').value,
+        meet_code: document.getElementById('sessMeet').value
+      });
+      alert(error ? error.message : 'Session added');
+    });
+
+    document.getElementById('assignmentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pid = await programId();
+      const { error } = await supabase.from('assignments').insert({
+        program_id: pid,
+        title: document.getElementById('assignTitle').value,
+        due_date: document.getElementById('assignDue').value || null
+      });
+      alert(error ? error.message : 'Assignment added');
+    });
+
+    document.getElementById('resourceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.from('resources').insert({
+        title: document.getElementById('resTitle').value,
+        deadline: document.getElementById('resDeadline').value,
+        link: document.getElementById('resLink').value
+      });
+      alert(error ? error.message : 'Opportunity added');
+    });
+  </script>
+</body>
+</html>
