@@ -1,22 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexites Portal — Login</title>
-  <link rel="stylesheet" href="./stylesn.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexites Portal | Login</title>
+  <link rel="stylesheet" href="./stylesn.css">
 </head>
 <body>
   <main class="login-wrap">
     <h1>Nexites Portal</h1>
     <p>The Nexus Initiative — member area</p>
-    <form id="login-form">
-      <input type="email" id="email" placeholder="Your email" required />
-      <button type="submit">Send login link</button>
-    </form>
-    <p id="status"></p>
+
+    <div id="authBox">
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Your email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="loginStatus"></p>
+
+      <hr style="margin:1.2rem 0;border:none;border-top:1px solid #fde8f0;">
+
+      <h2>Create account</h2>
+      <p style="font-size:0.85rem;color:#6b7280;">You need the Nexites passcode from the group.</p>
+      <form id="signupForm">
+        <input type="text" id="signupName" placeholder="Full name" required>
+        <input type="email" id="signupEmail" placeholder="Your email" required>
+        <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" minlength="6" required>
+        <input type="text" id="signupPasscode" placeholder="Nexites passcode" required>
+        <button type="submit">Sign up</button>
+      </form>
+      <p id="signupStatus"></p>
+    </div>
   </main>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const supabase = createClient(
+      'https://fxytizedwfafuwrkgqgh.supabase.co',
+      'PASTE_NEXUS_PUBLISHABLE_KEY_HERE'
+    );
+
+    const PASSCODE = 'NEXITES-2026'; // change if you want
+
+    // If already logged in, go to dashboard
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) window.location.href = './dashboard.html';
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const status = document.getElementById('loginStatus');
+      status.textContent = 'Logging in...';
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        status.textContent = 'Login failed: ' + error.message;
+      } else {
+        window.location.href = './dashboard.html';
+      }
+    });
+
+    // Sign up
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const passcode = document.getElementById('signupPasscode').value.trim();
+      const status = document.getElementById('signupStatus');
+
+      if (passcode !== PASSCODE) {
+        status.textContent = 'Wrong passcode.';
+        return;
+      }
+
+      status.textContent = 'Creating account...';
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        status.textContent = 'Sign up failed: ' + error.message;
+        return;
+      }
+
+      if (data.user) {
+        await supabase.from('profiles').upsert({
+          id: data.user.id,
+          email: email,
+          full_name: name,
+          role: 'nexite'
+        });
+      }
+
+      status.textContent = 'Account created! You can now log in above.';
+    });
+  </script>
 </body>
 </html>
