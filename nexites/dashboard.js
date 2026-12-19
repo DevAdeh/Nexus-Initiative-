@@ -89,3 +89,7 @@ document.getElementById('resources-list').innerHTML =
       <a href="${r.link}" target="_blank" style="color:#1e6fd9;font-size:14px;">Apply / View</a>
     </div>
   `).join('') || '<p>No opportunities yet.</p>';
+document.getElementById('logout').onclick = async () => {
+  await supabase.auth.signOut();
+  window.location.href = './indexn.html';
+};
