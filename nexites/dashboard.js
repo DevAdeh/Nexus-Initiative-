@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://fxytizedwfafuwrkgqgh.supabase.co';
-const SUPABASE_ANON = 'sb_publishable_nOiKtbBY-eywqCYgCC65Mg_OPB389DO';
+const SUPABASE_URL = 'https://bvyxmnswuhgyfpejwmaw.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_NtYpiNyzSoFClqLRjJL4JQ_Wj42xmUf';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
 // Check login
